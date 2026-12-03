@@ -1,5 +1,5 @@
 {
-  "as_of_date": "2026-12-02",
+  "as_of_date": "2026-12-03",
   "cash_hurdle_bil_score": 0.78,
   "qualifying_tournament_assets": [
     "UUP"
@@ -8,51 +8,51 @@
     "name": "Pure Dynamic Market Tournament (Zero-Bias)",
     "regime": "SOLO MARKET LEADER (100% UUP)",
     "target_weights": {
-      "FXY": 0.0,
       "VNQ": 0.0,
-      "EFA": 0.0,
       "IEF": 0.0,
       "BIL": 0.0,
-      "GLD": 0.0,
-      "TLT": 0.0,
       "UUP": 1.0,
-      "SPY": 0.0,
-      "EEM": 0.0,
       "HYG": 0.0,
-      "QQQ": 0.0,
+      "GLD": 0.0,
+      "SPY": 0.0,
       "DBC": 0.0,
-      "BND": 0.0
+      "FXY": 0.0,
+      "EEM": 0.0,
+      "BND": 0.0,
+      "EFA": 0.0,
+      "QQQ": 0.0,
+      "TLT": 0.0
     },
     "execution_plan": [
       {
         "Instrument": "UUP (Sole Market Champion)",
         "Weight": "100.0%",
-        "Action": "ALLOCATE (\u0e04\u0e30\u0e41\u0e19\u0e19\u0e19\u0e33\u0e40\u0e14\u0e35\u0e48\u0e22\u0e27 5.90 > BIL 0.78)"
+        "Action": "ALLOCATE (\u0e04\u0e30\u0e41\u0e19\u0e19\u0e19\u0e33\u0e40\u0e14\u0e35\u0e48\u0e22\u0e27 6.30 > BIL 0.78)"
       },
       {
         "Instrument": "QQQ (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -3.84 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -3.43 vs BIL 0.78)"
       },
       {
         "Instrument": "SPY (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -0.68 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -1.28 vs BIL 0.78)"
       },
       {
         "Instrument": "GLD (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -11.93 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -11.13 vs BIL 0.78)"
       },
       {
         "Instrument": "DBC (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -0.71 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: 0.07 vs BIL 0.78)"
       },
       {
         "Instrument": "TLT (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -2.84 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -2.99 vs BIL 0.78)"
       }
     ],
     "historical_metrics": {
@@ -71,55 +71,55 @@
   },
   "strategy_qqq_rotation": {
     "regime": "SOLO MARKET LEADER (100% UUP)",
-    "qqq_score": -3.84,
-    "qqq_vol20d": 48.17,
+    "qqq_score": -3.43,
+    "qqq_vol20d": 48.14,
     "qqq_exposure": 0.0,
     "target_weights": {
-      "FXY": 0.0,
       "VNQ": 0.0,
-      "EFA": 0.0,
       "IEF": 0.0,
       "BIL": 0.0,
-      "GLD": 0.0,
-      "TLT": 0.0,
       "UUP": 1.0,
-      "SPY": 0.0,
-      "EEM": 0.0,
       "HYG": 0.0,
-      "QQQ": 0.0,
+      "GLD": 0.0,
+      "SPY": 0.0,
       "DBC": 0.0,
-      "BND": 0.0
+      "FXY": 0.0,
+      "EEM": 0.0,
+      "BND": 0.0,
+      "EFA": 0.0,
+      "QQQ": 0.0,
+      "TLT": 0.0
     },
     "execution_plan": [
       {
         "Instrument": "UUP (Sole Market Champion)",
         "Weight": "100.0%",
-        "Action": "ALLOCATE (\u0e04\u0e30\u0e41\u0e19\u0e19\u0e19\u0e33\u0e40\u0e14\u0e35\u0e48\u0e22\u0e27 5.90 > BIL 0.78)"
+        "Action": "ALLOCATE (\u0e04\u0e30\u0e41\u0e19\u0e19\u0e19\u0e33\u0e40\u0e14\u0e35\u0e48\u0e22\u0e27 6.30 > BIL 0.78)"
       },
       {
         "Instrument": "QQQ (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -3.84 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -3.43 vs BIL 0.78)"
       },
       {
         "Instrument": "SPY (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -0.68 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -1.28 vs BIL 0.78)"
       },
       {
         "Instrument": "GLD (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -11.93 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -11.13 vs BIL 0.78)"
       },
       {
         "Instrument": "DBC (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -0.71 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: 0.07 vs BIL 0.78)"
       },
       {
         "Instrument": "TLT (Unallocated)",
         "Weight": "0.0%",
-        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -2.84 vs BIL 0.78)"
+        "Action": "EXIT / ZERO (FAIL (SCORE <= BIL) \u00b7 Score: -2.99 vs BIL 0.78)"
       }
     ]
   },
@@ -127,176 +127,176 @@
     "selected_core": "UUP",
     "core_exposure": 1.0,
     "target_weights": {
-      "FXY": 0.0,
       "VNQ": 0.0,
-      "EFA": 0.0,
       "IEF": 0.0,
       "BIL": 0.0,
-      "GLD": 0.0,
-      "TLT": 0.0,
       "UUP": 1.0,
-      "SPY": 0.0,
-      "EEM": 0.0,
       "HYG": 0.0,
-      "QQQ": 0.0,
+      "GLD": 0.0,
+      "SPY": 0.0,
       "DBC": 0.0,
-      "BND": 0.0
+      "FXY": 0.0,
+      "EEM": 0.0,
+      "BND": 0.0,
+      "EFA": 0.0,
+      "QQQ": 0.0,
+      "TLT": 0.0
     }
   },
   "full_metrics": {
     "UUP": {
-      "Price": 29.98,
-      "Ret20d": 3.33,
-      "Ret60d": 7.09,
-      "Ret120d": 7.25,
-      "Ret252d": 9.92,
-      "Score": 5.9,
-      "Vol20d": 5.78,
+      "Price": 30.04,
+      "Ret20d": 3.94,
+      "Ret60d": 7.36,
+      "Ret120d": 7.48,
+      "Ret252d": 10.2,
+      "Score": 6.3,
+      "Vol20d": 5.42,
       "DistHigh40": 0.0,
-      "DistSMA200": 6.29
-    },
-    "VNQ": {
-      "Price": 95.44,
-      "Ret20d": 0.45,
-      "Ret60d": 0.35,
-      "Ret120d": -0.51,
-      "Ret252d": 9.7,
-      "Score": 1.16,
-      "Vol20d": 19.52,
-      "DistHigh40": -2.64,
-      "DistSMA200": 1.59
+      "DistSMA200": 6.47
     },
     "BIL": {
       "Price": 91.4,
       "Ret20d": -0.02,
       "Ret60d": 0.56,
-      "Ret120d": 1.44,
-      "Ret252d": 3.36,
+      "Ret120d": 1.41,
+      "Ret252d": 3.33,
       "Score": 0.78,
       "Vol20d": 1.15,
       "DistHigh40": -0.29,
-      "DistSMA200": 1.13
+      "DistSMA200": 1.12
     },
-    "SPY": {
-      "Price": 739.02,
-      "Ret20d": -2.03,
-      "Ret60d": -3.28,
-      "Ret120d": 0.68,
-      "Ret252d": 9.81,
-      "Score": -0.68,
-      "Vol20d": 32.16,
-      "DistHigh40": -5.08,
-      "DistSMA200": 0.97
+    "VNQ": {
+      "Price": 95.71,
+      "Ret20d": -2.37,
+      "Ret60d": 1.69,
+      "Ret120d": -1.14,
+      "Ret252d": 10.4,
+      "Score": 0.37,
+      "Vol20d": 15.64,
+      "DistHigh40": -2.37,
+      "DistSMA200": 1.85
     },
     "DBC": {
-      "Price": 30.09,
-      "Ret20d": -7.23,
-      "Ret60d": -7.11,
-      "Ret120d": 4.32,
-      "Ret252d": 34.55,
-      "Score": -0.71,
-      "Vol20d": 19.93,
-      "DistHigh40": -11.74,
-      "DistSMA200": 0.54
+      "Price": 29.95,
+      "Ret20d": -4.28,
+      "Ret60d": -8.83,
+      "Ret120d": 4.9,
+      "Ret252d": 34.48,
+      "Score": 0.07,
+      "Vol20d": 16.44,
+      "DistHigh40": -12.17,
+      "DistSMA200": -0.04
     },
     "BND": {
       "Price": 70.64,
-      "Ret20d": -0.79,
-      "Ret60d": -1.04,
-      "Ret120d": -1.98,
-      "Ret252d": -1.26,
-      "Score": -1.15,
-      "Vol20d": 5.97,
-      "DistHigh40": -1.42,
-      "DistSMA200": -1.17
+      "Ret20d": -1.2,
+      "Ret60d": -0.81,
+      "Ret120d": -1.85,
+      "Ret252d": -1.35,
+      "Score": -1.23,
+      "Vol20d": 5.72,
+      "DistHigh40": -1.41,
+      "DistSMA200": -1.15
     },
-    "EFA": {
-      "Price": 101.79,
-      "Ret20d": -1.25,
-      "Ret60d": -5.54,
-      "Ret120d": -1.26,
-      "Ret252d": 11.15,
-      "Score": -1.3,
-      "Vol20d": 25.68,
-      "DistHigh40": -3.71,
-      "DistSMA200": -0.81
+    "SPY": {
+      "Price": 739.27,
+      "Ret20d": -3.59,
+      "Ret60d": -2.79,
+      "Ret120d": 0.17,
+      "Ret252d": 9.64,
+      "Score": -1.28,
+      "Vol20d": 31.5,
+      "DistHigh40": -5.05,
+      "DistSMA200": 0.97
     },
     "IEF": {
-      "Price": 90.46,
-      "Ret20d": -0.76,
-      "Ret60d": -1.17,
-      "Ret120d": -2.45,
-      "Ret252d": -2.96,
-      "Score": -1.44,
-      "Vol20d": 7.92,
-      "DistHigh40": -1.73,
-      "DistSMA200": -1.65
+      "Price": 90.39,
+      "Ret20d": -1.39,
+      "Ret60d": -0.97,
+      "Ret120d": -2.36,
+      "Ret252d": -3.12,
+      "Score": -1.63,
+      "Vol20d": 7.62,
+      "DistHigh40": -1.81,
+      "DistSMA200": -1.71
     },
     "HYG": {
       "Price": 76.33,
-      "Ret20d": -0.84,
-      "Ret60d": -2.59,
-      "Ret120d": -2.14,
-      "Ret252d": 0.15,
-      "Score": -1.53,
-      "Vol20d": 4.75,
-      "DistHigh40": -1.54,
-      "DistSMA200": -1.44
+      "Ret20d": -1.53,
+      "Ret60d": -2.41,
+      "Ret120d": -2.13,
+      "Ret252d": -0.03,
+      "Score": -1.77,
+      "Vol20d": 3.86,
+      "DistHigh40": -1.53,
+      "DistSMA200": -1.43
+    },
+    "EFA": {
+      "Price": 102.0,
+      "Ret20d": -3.52,
+      "Ret60d": -4.28,
+      "Ret120d": -1.34,
+      "Ret252d": 11.0,
+      "Score": -1.86,
+      "Vol20d": 23.81,
+      "DistHigh40": -3.52,
+      "DistSMA200": -0.6
     },
     "FXY": {
-      "Price": 56.93,
-      "Ret20d": -1.32,
-      "Ret60d": -4.42,
-      "Ret120d": -0.87,
-      "Ret252d": -3.83,
+      "Price": 56.97,
+      "Ret20d": -1.47,
+      "Ret60d": -4.57,
+      "Ret120d": -0.51,
+      "Ret252d": -3.47,
       "Score": -2.41,
-      "Vol20d": 6.26,
-      "DistHigh40": -2.58,
-      "DistSMA200": -1.38
+      "Vol20d": 6.17,
+      "DistHigh40": -2.52,
+      "DistSMA200": -1.29
     },
     "TLT": {
-      "Price": 79.9,
-      "Ret20d": -1.49,
-      "Ret60d": -1.99,
-      "Ret120d": -5.21,
-      "Ret252d": -6.09,
-      "Score": -2.84,
-      "Vol20d": 13.55,
-      "DistHigh40": -2.84,
-      "DistSMA200": -3.1
+      "Price": 79.87,
+      "Ret20d": -2.31,
+      "Ret60d": -1.47,
+      "Ret120d": -5.02,
+      "Ret252d": -6.17,
+      "Score": -2.99,
+      "Vol20d": 13.16,
+      "DistHigh40": -2.88,
+      "DistSMA200": -3.11
     },
     "QQQ": {
-      "Price": 665.92,
-      "Ret20d": -2.83,
-      "Ret60d": -7.2,
-      "Ret120d": -6.94,
-      "Ret252d": 8.41,
-      "Score": -3.84,
-      "Vol20d": 48.17,
-      "DistHigh40": -12.12,
-      "DistSMA200": -2.6
+      "Price": 672.16,
+      "Ret20d": -2.86,
+      "Ret60d": -6.07,
+      "Ret120d": -6.62,
+      "Ret252d": 8.57,
+      "Score": -3.43,
+      "Vol20d": 48.14,
+      "DistHigh40": -10.53,
+      "DistSMA200": -1.74
     },
     "EEM": {
-      "Price": 59.78,
-      "Ret20d": -2.17,
-      "Ret60d": -13.16,
-      "Ret120d": -10.98,
-      "Ret252d": 12.28,
-      "Score": -5.78,
-      "Vol20d": 48.51,
-      "DistHigh40": -11.27,
-      "DistSMA200": -6.17
+      "Price": 60.54,
+      "Ret20d": -1.75,
+      "Ret60d": -11.59,
+      "Ret120d": -10.35,
+      "Ret252d": 13.68,
+      "Score": -4.88,
+      "Vol20d": 48.47,
+      "DistHigh40": -9.37,
+      "DistSMA200": -4.96
     },
     "GLD": {
-      "Price": 333.82,
-      "Ret20d": -7.08,
-      "Ret60d": -16.49,
-      "Ret120d": -13.59,
-      "Ret252d": -14.35,
-      "Score": -11.93,
-      "Vol20d": 32.84,
-      "DistHigh40": -13.2,
-      "DistSMA200": -16.82
+      "Price": 342.7,
+      "Ret20d": -8.0,
+      "Ret60d": -15.04,
+      "Ret120d": -11.34,
+      "Ret252d": -11.5,
+      "Score": -11.13,
+      "Vol20d": 31.09,
+      "DistHigh40": -10.89,
+      "DistSMA200": -14.49
     }
   }
 }
