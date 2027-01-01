@@ -268,6 +268,55 @@ table.flow-table tr:hover { background: var(--bg-hover); }
 .pos { color: var(--teal-bright); }
 .neg { color: var(--red-bright); }
 
+/* Master Flow Table Toolbar, Sorting & Asset Category Labels */
+.flow-table-header {
+  padding: 12px 14px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.flow-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow-filter-label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 850; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .05em; margin-right: 2px;
+}
+.flow-btn {
+  min-height: 32px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+  background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 11.5px; font-weight: 700;
+  transition: all .15s ease;
+}
+.flow-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+.flow-btn.active { background: var(--blue-bg); color: var(--blue-bright); border-color: var(--blue-border); }
+.flow-search {
+  min-height: 32px; min-width: 210px; padding: 5px 10px; background: var(--bg-card);
+  color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: 12px;
+}
+.flow-search::placeholder { color: var(--text-muted); }
+.flow-count { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+.flow-btn:focus-visible, .flow-search:focus-visible, table.flow-table th.sortable:focus-visible {
+  outline: 2px solid var(--border-focus); outline-offset: -2px;
+}
+table.flow-table th.sortable { cursor: pointer; user-select: none; transition: background .15s ease, color .15s ease; }
+table.flow-table th.sortable:hover { background: var(--bg-hover); color: var(--text-primary); }
+table.flow-table th.sortable.sort-active { color: var(--cyan-400); }
+.sort-ind { display: inline-block; margin-left: 4px; font-size: 9px; opacity: 0.45; }
+table.flow-table th.sortable.sort-active .sort-ind { opacity: 1; color: var(--cyan-400); }
+.ticker-cell { display: inline-flex; align-items: center; gap: 7px; }
+.asset-cat-icon {
+  width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ticker-code { font-family: var(--font-mono); font-weight: 900; }
+.ticker-paren { font-family: var(--font-sans); font-size: 11.5px; font-weight: 550; color: var(--text-secondary); }
+.cat-chip {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 700; padding: 2px 6px;
+  border-radius: 4px; margin-right: 6px; display: inline-block;
+}
+.cat-equity { background: var(--purple-bg); color: var(--purple-bright); border: 1px solid var(--purple-border); }
+.cat-bond { background: var(--amber-bg); color: var(--amber-bright); border: 1px solid var(--amber-border); }
+.cat-real { background: var(--teal-bg); color: var(--teal-bright); border: 1px solid var(--teal-border); }
+.cat-currency { background: var(--blue-bg); color: var(--blue-bright); border: 1px solid var(--blue-border); }
+.flow-empty-row td { text-align: center; padding: 24px 14px; color: var(--text-secondary); }
+
 /* Footnote */
 .footer-note { font-size: 11px; color: var(--text-muted); line-height: 1.6; padding: 12px 0; border-top: 1px solid var(--border-subtle); margin-top: 20px; }
 </style>
@@ -549,237 +598,57 @@ table.flow-table tr:hover { background: var(--bg-hover); }
     </section>
 
     <!-- Master Flow Table (Ranked by Multi-Horizon Score) -->
-    <div class="table-wrap">
-      <table class="flow-table">
+    <div class="table-wrap" id="masterFlowWrap">
+      <div class="flow-table-header" role="region" aria-label="ตัวกรองและเรียงลำดับตารางสินทรัพย์">
+        <div class="flow-filter-row">
+          <span class="flow-filter-label">ประเภท:</span>
+          <button type="button" class="flow-btn active" data-cat-filter="all">ทั้งหมด (14)</button>
+          <button type="button" class="flow-btn" data-cat-filter="equity">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            หุ้น
+          </button>
+          <button type="button" class="flow-btn" data-cat-filter="bond">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            ตราสารหนี้
+          </button>
+          <button type="button" class="flow-btn" data-cat-filter="real">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            โภคภัณฑ์/ทอง/อสังหาฯ
+          </button>
+          <button type="button" class="flow-btn" data-cat-filter="currency">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            ค่าเงิน/เงินสด
+          </button>
+          <span class="flow-filter-label" style="margin-left:6px;">สถานะ:</span>
+          <button type="button" class="flow-btn active" data-verdict-filter="all">ทั้งหมด</button>
+          <button type="button" class="flow-btn" data-verdict-filter="beat">ชนะเงินสด (&gt; BIL)</button>
+          <button type="button" class="flow-btn" data-verdict-filter="lose">แพ้เงินสด (&#8804; BIL)</button>
+        </div>
+        <div class="flow-filter-row">
+          <input type="search" id="masterFlowSearch" class="flow-search" placeholder="ค้นหา Ticker / ประเภท เช่น ทอง, หุ้น, พันธบัตร..." aria-label="ค้นหา Ticker หรือประเภทสินทรัพย์">
+          <button type="button" id="masterFlowReset" class="flow-btn">รีเซ็ต</button>
+          <span id="masterFlowCount" class="flow-count">แสดง 14 / 14 สินทรัพย์</span>
+        </div>
+      </div>
+      <table class="flow-table" id="masterFlowTable">
         <thead>
           <tr>
-            <th>Rank</th>
-            <th>Ticker</th>
-            <th>Economic Role</th>
-            <th>Price ($)</th>
-            <th style="text-align:right;">20D %</th>
-            <th style="text-align:right;">60D %</th>
-            <th style="text-align:right;">120D %</th>
-            <th style="text-align:right;">252D %</th>
-            <th style="text-align:center;">Score (Composite)</th>
-            <th style="text-align:right;">Vol 20D</th>
-            <th style="text-align:right;">Dist 40D High</th>
-            <th style="text-align:right;">Dist SMA200</th>
-            <th style="text-align:center;">Cash Hurdle Verdict</th>
+            <th class="sortable" tabindex="0" data-sort-key="rank" aria-sort="none">Rank<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="id" aria-sort="none">Ticker (ประเภทสินทรัพย์)<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="role" aria-sort="none">Economic Role<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="price" aria-sort="none">Price ($)<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="r20" aria-sort="none" style="text-align:right;">20D %<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="r60" aria-sort="none" style="text-align:right;">60D %<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="r120" aria-sort="none" style="text-align:right;">120D %<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="r252" aria-sort="none" style="text-align:right;">252D %<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable sort-active" tabindex="0" data-sort-key="score" aria-sort="descending" style="text-align:center;">Score (Composite)<span class="sort-ind" aria-hidden="true">▼</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="vol" aria-sort="none" style="text-align:right;">Vol 20D<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="high40" aria-sort="none" style="text-align:right;">Dist 40D High<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="sma200" aria-sort="none" style="text-align:right;">Dist SMA200<span class="sort-ind" aria-hidden="true">⇅</span></th>
+            <th class="sortable" tabindex="0" data-sort-key="verdictSort" aria-sort="none" style="text-align:center;">Cash Hurdle Verdict<span class="sort-ind" aria-hidden="true">⇅</span></th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td style="font-weight:850; color:var(--teal-bright);">1</td>
-            <td style="font-weight:900; font-family:var(--font-mono); color:var(--teal-bright);">DBC</td>
-            <td>Broad Commodities / Energy</td>
-            <td style="font-family:var(--font-mono);">$33.61</td>
-            <td class="pos" style="text-align:right;">+3.29%</td>
-            <td class="pos" style="text-align:right; font-weight:850;">+16.46%</td>
-            <td class="pos" style="text-align:right;">+8.21%</td>
-            <td class="pos" style="text-align:right;">+52.98%</td>
-            <td style="text-align:center; font-weight:900; color:var(--teal-bright);">22.70</td>
-            <td style="text-align:right;">11.62%</td>
-            <td style="text-align:right;">-1.44%</td>
-            <td class="pos" style="text-align:right;">+14.97%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-beat">[BEAT CASH +20.8pp]</span></td>
-          </tr>
-          <tr>
-            <td style="font-weight:850; color:var(--cyan-400);">2</td>
-            <td style="font-weight:900; font-family:var(--font-mono); color:var(--cyan-400);">UUP</td>
-            <td>US Dollar Index Reserve</td>
-            <td style="font-family:var(--font-mono);">$29.00</td>
-            <td class="pos" style="text-align:right;">+0.38%</td>
-            <td class="pos" style="text-align:right; font-weight:850;">+2.87%</td>
-            <td class="pos" style="text-align:right;">+6.03%</td>
-            <td class="pos" style="text-align:right;">+7.03%</td>
-            <td style="text-align:center; font-weight:900; color:var(--cyan-400);">5.02</td>
-            <td style="text-align:right;">4.67%</td>
-            <td style="text-align:right;">-0.45%</td>
-            <td class="pos" style="text-align:right;">+3.85%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-beat">[BEAT CASH +3.1pp]</span></td>
-          </tr>
-          <tr>
-            <td style="font-weight:850;">3</td>
-            <td style="font-weight:900; font-family:var(--font-mono);">SPY</td>
-            <td>US Core Large-Cap S&amp;P 500</td>
-            <td style="font-family:var(--font-mono);">$755.72</td>
-            <td class="neg" style="text-align:right;">-1.81%</td>
-            <td class="neg" style="text-align:right;">-1.43%</td>
-            <td class="pos" style="text-align:right;">+2.74%</td>
-            <td class="pos" style="text-align:right;">+11.13%</td>
-            <td style="text-align:center; font-weight:850;">3.17</td>
-            <td style="text-align:right;">11.59%</td>
-            <td style="text-align:right;">-3.00%</td>
-            <td class="pos" style="text-align:right;">+4.10%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-beat">[BEAT CASH +1.3pp]</span></td>
-          </tr>
-          <tr>
-            <td style="font-weight:850;">4</td>
-            <td style="font-weight:900; font-family:var(--font-mono);">EFA</td>
-            <td>Developed Markets Ex-US</td>
-            <td style="font-family:var(--font-mono);">$103.37</td>
-            <td class="neg" style="text-align:right;">-0.57%</td>
-            <td class="neg" style="text-align:right;">-3.72%</td>
-            <td class="pos" style="text-align:right;">+1.22%</td>
-            <td class="pos" style="text-align:right;">+12.39%</td>
-            <td style="text-align:center; font-weight:850;">2.04</td>
-            <td style="text-align:right;">9.91%</td>
-            <td style="text-align:right;">-4.60%</td>
-            <td class="pos" style="text-align:right;">+0.92%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-beat">[BEAT CASH +0.2pp]</span></td>
-          </tr>
-          <tr style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan-400);">
-            <td style="font-weight:850; color:var(--cyan-400);">&bull;</td>
-            <td style="font-weight:900; font-family:var(--font-mono); color:var(--cyan-400);">BIL</td>
-            <td style="font-weight:800; color:var(--cyan-400);">Cash Hurdle (0-3M T-Bills)</td>
-            <td style="font-family:var(--font-mono);">$91.70</td>
-            <td class="pos" style="text-align:right;">+0.30%</td>
-            <td class="pos" style="text-align:right;">+0.87%</td>
-            <td class="pos" style="text-align:right;">+1.73%</td>
-            <td class="pos" style="text-align:right;">+3.69%</td>
-            <td style="text-align:center; font-weight:900; color:var(--cyan-400);">1.88</td>
-            <td style="text-align:right;">0.22%</td>
-            <td style="text-align:right;">0.00%</td>
-            <td class="pos" style="text-align:right;">+1.43%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-cash">[BENCHMARK HURDLE]</span></td>
-          </tr>
-          <tr>
-            <td>6</td>
-            <td style="font-weight:850; font-family:var(--font-mono);">VNQ</td>
-            <td>US Real Estate REITs</td>
-            <td style="font-family:var(--font-mono);">$93.94</td>
-            <td class="pos" style="text-align:right;">+4.96%</td>
-            <td class="neg" style="text-align:right;">-3.35%</td>
-            <td class="neg" style="text-align:right;">-1.14%</td>
-            <td class="pos" style="text-align:right;">+10.12%</td>
-            <td style="text-align:center;">0.79</td>
-            <td style="text-align:right;">16.47%</td>
-            <td style="text-align:right;">-1.32%</td>
-            <td class="pos" style="text-align:right;">+0.75%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[LOSING TO CASH]</span></td>
-          </tr>
-          <tr style="background:rgba(244,63,94,0.05); border-left:3px solid var(--rose-400);">
-            <td>7</td>
-            <td style="font-weight:900; font-family:var(--font-mono); color:var(--red-bright);">QQQ</td>
-            <td>US Tech Growth Leaders</td>
-            <td style="font-family:var(--font-mono);">$690.49</td>
-            <td class="neg" style="text-align:right; font-weight:850;">-7.88%</td>
-            <td class="neg" style="text-align:right;">-3.28%</td>
-            <td class="neg" style="text-align:right;">-2.99%</td>
-            <td class="pos" style="text-align:right;">+9.12%</td>
-            <td style="text-align:center; font-weight:900; color:var(--red-bright);">-0.08</td>
-            <td style="text-align:right; font-weight:850; color:var(--red-bright);">22.64%</td>
-            <td style="text-align:right; font-weight:850; color:var(--red-bright);">-9.11%</td>
-            <td class="pos" style="text-align:right; color:var(--amber-bright);">+1.79% (Lag)</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[SCORE &lt; CASH · CUT EXPOSURE]</span></td>
-          </tr>
-          <tr>
-            <td>8</td>
-            <td style="font-family:var(--font-mono);">BND</td>
-            <td>Total US Bond Market</td>
-            <td style="font-family:var(--font-mono);">$71.56</td>
-            <td class="pos" style="text-align:right;">+2.32%</td>
-            <td class="neg" style="text-align:right;">-0.25%</td>
-            <td class="neg" style="text-align:right;">-0.77%</td>
-            <td class="neg" style="text-align:right;">-0.32%</td>
-            <td style="text-align:center; color:var(--red-bright);">-0.45</td>
-            <td style="text-align:right;">4.24%</td>
-            <td style="text-align:right;">-0.19%</td>
-            <td class="neg" style="text-align:right;">-0.36%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[LOSING TO CASH]</span></td>
-          </tr>
-          <tr>
-            <td>9</td>
-            <td style="font-family:var(--font-mono);">HYG</td>
-            <td>High Yield Corporate Credit</td>
-            <td style="font-family:var(--font-mono);">$77.43</td>
-            <td class="pos" style="text-align:right;">+0.68%</td>
-            <td class="neg" style="text-align:right;">-1.58%</td>
-            <td class="neg" style="text-align:right;">-0.79%</td>
-            <td class="pos" style="text-align:right;">+1.45%</td>
-            <td style="text-align:center; color:var(--red-bright);">-0.55</td>
-            <td style="text-align:right;">3.77%</td>
-            <td style="text-align:right;">-1.75%</td>
-            <td class="neg" style="text-align:right;">-0.59%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[CREDIT STRAIN]</span></td>
-          </tr>
-          <tr>
-            <td>10</td>
-            <td style="font-family:var(--font-mono);">FXY</td>
-            <td>Japanese Yen Trust</td>
-            <td style="font-family:var(--font-mono);">$58.19</td>
-            <td class="pos" style="text-align:right;">+0.21%</td>
-            <td class="pos" style="text-align:right;">+0.52%</td>
-            <td class="neg" style="text-align:right;">-0.39%</td>
-            <td class="neg" style="text-align:right;">-3.34%</td>
-            <td style="text-align:center; color:var(--red-bright);">-0.77</td>
-            <td style="text-align:right;">4.48%</td>
-            <td style="text-align:right;">-2.53%</td>
-            <td class="pos" style="text-align:right;">+0.50%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[LOSING TO CASH]</span></td>
-          </tr>
-          <tr>
-            <td>11</td>
-            <td style="font-family:var(--font-mono);">IEF</td>
-            <td>7-10Y US Treasury Benchmark</td>
-            <td style="font-family:var(--font-mono);">$91.76</td>
-            <td class="pos" style="text-align:right;">+3.04%</td>
-            <td class="neg" style="text-align:right;">-0.58%</td>
-            <td class="neg" style="text-align:right;">-1.37%</td>
-            <td class="neg" style="text-align:right;">-1.57%</td>
-            <td style="text-align:center; color:var(--red-bright);">-1.11</td>
-            <td style="text-align:right;">5.51%</td>
-            <td style="text-align:right;">-0.19%</td>
-            <td class="neg" style="text-align:right;">-0.81%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[DURATION DRAIN]</span></td>
-          </tr>
-          <tr>
-            <td>12</td>
-            <td style="font-family:var(--font-mono);">TLT</td>
-            <td>20Y+ US Treasury Bond</td>
-            <td style="font-family:var(--font-mono);">$81.84</td>
-            <td class="pos" style="text-align:right;">+5.63%</td>
-            <td class="neg" style="text-align:right;">-0.04%</td>
-            <td class="neg" style="text-align:right;">-2.47%</td>
-            <td class="neg" style="text-align:right;">-5.99%</td>
-            <td style="text-align:center; color:var(--red-bright);">-2.38</td>
-            <td style="text-align:right;">10.64%</td>
-            <td style="text-align:right;">-0.05%</td>
-            <td class="neg" style="text-align:right;">-1.67%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[DURATION DRAIN]</span></td>
-          </tr>
-          <tr>
-            <td>13</td>
-            <td style="font-family:var(--font-mono); color:var(--red-bright);">EEM</td>
-            <td>Emerging Markets Equities</td>
-            <td style="font-family:var(--font-mono);">$61.04</td>
-            <td class="neg" style="text-align:right; font-weight:850;">-9.80%</td>
-            <td class="neg" style="text-align:right;">-6.12%</td>
-            <td class="neg" style="text-align:right;">-9.62%</td>
-            <td class="pos" style="text-align:right;">+11.11%</td>
-            <td style="text-align:center; color:var(--red-bright);">-3.04</td>
-            <td style="text-align:right; color:var(--red-bright);">21.63%</td>
-            <td style="text-align:right; color:var(--red-bright);">-11.66%</td>
-            <td class="neg" style="text-align:right;">-4.20%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[EM CAPITAL DRAIN]</span></td>
-          </tr>
-          <tr>
-            <td>14</td>
-            <td style="font-family:var(--font-mono); color:var(--red-bright);">GLD</td>
-            <td>Gold Physical Trust</td>
-            <td style="font-family:var(--font-mono);">$355.78</td>
-            <td class="neg" style="text-align:right;">-6.41%</td>
-            <td class="neg" style="text-align:right;">-8.70%</td>
-            <td class="neg" style="text-align:right;">-18.15%</td>
-            <td class="neg" style="text-align:right;">-1.99%</td>
-            <td style="text-align:center; color:var(--red-bright); font-weight:900;">-10.33</td>
-            <td style="text-align:right; color:var(--red-bright);">21.14%</td>
-            <td style="text-align:right; color:var(--red-bright);">-12.54%</td>
-            <td class="neg" style="text-align:right;">-13.84%</td>
-            <td style="text-align:center;"><span class="tag-badge tag-lose">[GOLD HEAVY RETREAT]</span></td>
-          </tr>
-        </tbody>
+        <tbody id="masterFlowBody"></tbody>
       </table>
     </div>
   </div>
@@ -1145,32 +1014,328 @@ table.flow-table tr:hover { background: var(--bg-hover); }
   let width, height;
   let currentFilter = 'all';
 
-  // 14 Global Macro Assets Data (As-of 2026-10-30 close)
+  let liveBilScore = 1.09;
+
+  // 14 Global Macro Assets Data (Synced with signals_latest.json baseline as-of 2026-10-30)
   const nodes = [
     // Continent 1: Americas Equity Growth Core (Left Top)
-    { id: 'SPY', label: 'SPY', name: 'US S&P 500', group: 'americas', role: 'Equity Core', xPct: 0.18, yPct: 0.32, price: 755.72, r20: -1.81, r60: -1.43, r252: 11.13, score: 3.17, vol: 11.59, high40: -3.00, sma200: 4.10, status: 'inflow', rad: 20 },
-    { id: 'QQQ', label: 'QQQ', name: 'Nasdaq 100 Tech', group: 'americas', role: 'Tech Growth', xPct: 0.28, yPct: 0.22, price: 690.49, r20: -7.88, r60: -3.28, r252: 9.12, score: -0.08, vol: 22.64, high40: -9.11, sma200: 1.79, status: 'outflow', rad: 22 },
+    { id: 'SPY', label: 'SPY', name: 'US S&P 500', group: 'americas', role: 'Equity Core', xPct: 0.18, yPct: 0.32, price: 755.72, r20: -1.81, r60: -1.43, r120: 2.74, r252: 11.13, score: 0.51, vol: 11.59, high40: -3.00, sma200: 4.10, status: 'outflow', rad: 20 },
+    { id: 'QQQ', label: 'QQQ', name: 'Nasdaq 100 Tech', group: 'americas', role: 'Tech Growth', xPct: 0.28, yPct: 0.22, price: 690.49, r20: -7.88, r60: -3.28, r120: -2.99, r252: 9.12, score: -3.82, vol: 22.64, high40: -9.11, sma200: 1.79, status: 'outflow', rad: 22 },
 
     // Continent 2: Eurasia & Emerging World (Right Top)
-    { id: 'EFA', label: 'EFA', name: 'Developed Ex-US', group: 'eurasia', role: 'Dev Europe/Asia', xPct: 0.72, yPct: 0.24, price: 103.37, r20: -0.57, r60: -3.72, r252: 12.39, score: 2.04, vol: 9.91, high40: -4.60, sma200: 0.92, status: 'inflow', rad: 17 },
-    { id: 'EEM', label: 'EEM', name: 'Emerging Markets', group: 'eurasia', role: 'Emerging Asia/EM', xPct: 0.84, yPct: 0.35, price: 61.04, r20: -9.80, r60: -6.12, r252: 11.11, score: -3.04, vol: 21.63, high40: -11.66, sma200: -4.20, status: 'outflow', rad: 16 },
+    { id: 'EFA', label: 'EFA', name: 'Developed Ex-US', group: 'eurasia', role: 'Dev Europe/Asia', xPct: 0.72, yPct: 0.24, price: 103.37, r20: -0.57, r60: -3.72, r120: 1.22, r252: 12.39, score: 0.14, vol: 9.91, high40: -4.60, sma200: 0.92, status: 'outflow', rad: 17 },
+    { id: 'EEM', label: 'EEM', name: 'Emerging Markets', group: 'eurasia', role: 'Emerging Asia/EM', xPct: 0.84, yPct: 0.35, price: 61.04, r20: -9.80, r60: -6.12, r120: -9.62, r252: 11.11, score: -6.57, vol: 21.63, high40: -11.66, sma200: -4.20, status: 'outflow', rad: 16 },
 
     // Continent 3: Global Currency & Liquidity Citadel (Center Hub)
-    { id: 'BIL', label: 'BIL', name: '0-3M T-Bills (Cash Hurdle)', group: 'citadel', role: 'Cash Anchor', xPct: 0.50, yPct: 0.50, price: 91.70, r20: 0.30, r60: 0.87, r252: 3.69, score: 1.88, vol: 0.22, high40: 0.00, sma200: 1.43, status: 'cash', rad: 24 },
-    { id: 'UUP', label: 'UUP', name: 'US Dollar Index', group: 'citadel', role: 'Global Reserve', xPct: 0.42, yPct: 0.40, price: 29.00, r20: 0.38, r60: 2.87, r252: 7.03, score: 5.02, vol: 4.67, high40: -0.45, sma200: 3.85, status: 'inflow', rad: 18 },
-    { id: 'FXY', label: 'FXY', name: 'Japanese Yen', group: 'citadel', role: 'Funding Currency', xPct: 0.58, yPct: 0.42, price: 58.19, r20: 0.21, r60: 0.52, r252: -3.34, score: -0.77, vol: 4.48, high40: -2.53, sma200: 0.50, status: 'neutral', rad: 12 },
+    { id: 'BIL', label: 'BIL', name: '0-3M T-Bills (Cash Hurdle)', group: 'citadel', role: 'Cash Anchor', xPct: 0.50, yPct: 0.50, price: 91.70, r20: 0.30, r60: 0.87, r120: 1.73, r252: 3.69, score: 1.09, vol: 0.22, high40: 0.00, sma200: 1.43, status: 'cash', rad: 24 },
+    { id: 'UUP', label: 'UUP', name: 'US Dollar Index', group: 'citadel', role: 'Global Reserve', xPct: 0.42, yPct: 0.40, price: 29.00, r20: 0.38, r60: 2.87, r120: 6.03, r252: 7.03, score: 2.92, vol: 4.67, high40: -0.45, sma200: 3.85, status: 'inflow', rad: 18 },
+    { id: 'FXY', label: 'FXY', name: 'Japanese Yen', group: 'citadel', role: 'Funding Currency', xPct: 0.58, yPct: 0.42, price: 58.19, r20: 0.21, r60: 0.52, r120: -0.39, r252: -3.34, score: -0.17, vol: 4.48, high40: -2.53, sma200: 0.50, status: 'outflow', rad: 12 },
 
     // Continent 4: Sovereign Debt & Credit Vault (Left Bottom)
-    { id: 'TLT', label: 'TLT', name: '20Y+ US Treasury', group: 'sovereign', role: 'Long Duration', xPct: 0.16, yPct: 0.72, price: 81.84, r20: 5.63, r60: -0.04, r252: -5.99, score: -2.38, vol: 10.64, high40: -0.05, sma200: -1.67, status: 'outflow', rad: 15 },
-    { id: 'IEF', label: 'IEF', name: '7-10Y US Treasury', group: 'sovereign', role: 'Intermediate Bond', xPct: 0.26, yPct: 0.65, price: 91.76, r20: 3.04, r60: -0.58, r252: -1.57, score: -1.11, vol: 5.51, high40: -0.19, sma200: -0.81, status: 'outflow', rad: 14 },
-    { id: 'BND', label: 'BND', name: 'Total US Bond Market', group: 'sovereign', role: 'Aggregate Debt', xPct: 0.28, yPct: 0.82, price: 71.56, r20: 2.32, r60: -0.25, r252: -0.32, score: -0.45, vol: 4.24, high40: -0.19, sma200: -0.36, status: 'neutral', rad: 15 },
-    { id: 'HYG', label: 'HYG', name: 'High Yield Credit', group: 'sovereign', role: 'Credit Spread', xPct: 0.38, yPct: 0.76, price: 77.43, r20: 0.68, r60: -1.58, r252: 1.45, score: -0.55, vol: 3.77, high40: -1.75, sma200: -0.59, status: 'neutral', rad: 13 },
+    { id: 'TLT', label: 'TLT', name: '20Y+ US Treasury', group: 'sovereign', role: 'Long Duration', xPct: 0.16, yPct: 0.72, price: 81.84, r20: 5.63, r60: -0.04, r120: -2.47, r252: -5.99, score: 1.15, vol: 10.64, high40: -0.05, sma200: -1.67, status: 'inflow', rad: 15 },
+    { id: 'IEF', label: 'IEF', name: '7-10Y US Treasury', group: 'sovereign', role: 'Intermediate Bond', xPct: 0.26, yPct: 0.65, price: 91.76, r20: 3.04, r60: -0.58, r120: -1.37, r252: -1.57, score: 0.61, vol: 5.51, high40: -0.19, sma200: -0.81, status: 'outflow', rad: 14 },
+    { id: 'BND', label: 'BND', name: 'Total US Bond Market', group: 'sovereign', role: 'Aggregate Debt', xPct: 0.28, yPct: 0.82, price: 71.56, r20: 2.32, r60: -0.25, r120: -0.77, r252: -0.32, score: 0.66, vol: 4.24, high40: -0.19, sma200: -0.36, status: 'outflow', rad: 15 },
+    { id: 'HYG', label: 'HYG', name: 'High Yield Credit', group: 'sovereign', role: 'Credit Spread', xPct: 0.38, yPct: 0.76, price: 77.43, r20: 0.68, r60: -1.58, r120: -0.79, r252: 1.45, score: -0.22, vol: 3.77, high40: -1.75, sma200: -0.59, status: 'outflow', rad: 13 },
 
     // Continent 5: Real Asset & Commodity Basin (Right Bottom)
-    { id: 'DBC', label: 'DBC', name: 'Broad Commodities', group: 'realassets', role: 'Energy & Raw Mat', xPct: 0.82, yPct: 0.72, price: 33.61, r20: 3.29, r60: 16.46, r252: 52.98, score: 22.70, vol: 11.62, high40: -1.44, sma200: 14.97, status: 'inflow', rad: 26 },
-    { id: 'GLD', label: 'GLD', name: 'Gold Physical Trust', group: 'realassets', role: 'Inflation / Haven', xPct: 0.70, yPct: 0.64, price: 355.78, r20: -6.41, r60: -8.70, r252: -1.99, score: -10.33, vol: 21.14, high40: -12.54, sma200: -13.84, status: 'outflow', rad: 18 },
-    { id: 'VNQ', label: 'VNQ', name: 'US Real Estate REITs', group: 'realassets', role: 'Global Real Estate', xPct: 0.74, yPct: 0.84, price: 93.94, r20: 4.96, r60: -3.35, r252: 10.12, score: 0.79, vol: 16.47, high40: -1.32, sma200: 0.75, status: 'neutral', rad: 14 }
+    { id: 'DBC', label: 'DBC', name: 'Broad Commodities', group: 'realassets', role: 'Energy & Raw Mat', xPct: 0.82, yPct: 0.72, price: 33.61, r20: 3.29, r60: 16.46, r120: 8.21, r252: 52.98, score: 13.19, vol: 11.62, high40: -1.44, sma200: 14.97, status: 'inflow', rad: 26 },
+    { id: 'GLD', label: 'GLD', name: 'Gold Physical Trust', group: 'realassets', role: 'Inflation / Haven', xPct: 0.70, yPct: 0.64, price: 355.78, r20: -6.41, r60: -8.70, r120: -18.15, r252: -1.99, score: -9.00, vol: 21.14, high40: -12.54, sma200: -13.84, status: 'outflow', rad: 18 },
+    { id: 'VNQ', label: 'VNQ', name: 'US Real Estate REITs', group: 'realassets', role: 'Global Real Estate', xPct: 0.74, yPct: 0.84, price: 93.94, r20: 4.96, r60: -3.35, r120: -1.14, r252: 10.12, score: 1.76, vol: 16.47, high40: -1.32, sma200: 0.75, status: 'inflow', rad: 14 }
   ];
+
+  // Crisp inline SVG category icons (zero casual emojis per DESIGN.md)
+  const CATEGORY_SVGS = {
+    equity: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    bond: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    commodity: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    gold: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/></svg>',
+    reit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="18"/><line x1="15" y1="22" x2="15" y2="18"/><line x1="8" y1="6" x2="10" y2="6"/><line x1="14" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/></svg>',
+    cash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="18"/></svg>',
+    fx: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  };
+
+  const ASSET_META = {
+    DBC: { parenTh: '(สินค้าโภคภัณฑ์ · น้ำมัน/โลหะ)', cat: 'real', catLabel: 'โภคภัณฑ์', catClass: 'cat-real', icon: 'commodity', roleEn: 'Broad Commodities / Energy', keywords: 'commodity energy oil โภคภัณฑ์ น้ำมัน พลังงาน โลหะ' },
+    UUP: { parenTh: '(ดอลลาร์สหรัฐฯ · USD)', cat: 'currency', catLabel: 'ค่าเงิน', catClass: 'cat-currency', icon: 'fx', roleEn: 'US Dollar Index Reserve', keywords: 'usd dollar fx ดอลลาร์ ค่าเงิน สกุลเงิน' },
+    VNQ: { parenTh: '(อสังหาฯ สหรัฐฯ · REITs)', cat: 'real', catLabel: 'อสังหาฯ', catClass: 'cat-real', icon: 'reit', roleEn: 'US Real Estate REITs', keywords: 'reit real estate property อสังหา กองรีท ที่ดิน' },
+    TLT: { parenTh: '(พันธบัตรสหรัฐฯ 20+ ปี)', cat: 'bond', catLabel: 'ตราสารหนี้', catClass: 'cat-bond', icon: 'bond', roleEn: '20Y+ US Treasury Bond', keywords: 'bond treasury long duration พันธบัตร ตราสารหนี้ ระยะยาว' },
+    BIL: { parenTh: '(เงินสด · ตั๋วเงินคลัง 0-3 เดือน)', cat: 'currency', catLabel: 'เงินสด', catClass: 'cat-currency', icon: 'cash', roleEn: 'Cash Hurdle (0-3M T-Bills)', keywords: 'cash t-bill hurdle เงินสด ตั๋วเงินคลัง พักเงิน' },
+    BND: { parenTh: '(ตราสารหนี้รวมสหรัฐฯ)', cat: 'bond', catLabel: 'ตราสารหนี้', catClass: 'cat-bond', icon: 'bond', roleEn: 'Total US Bond Market', keywords: 'bond aggregate debt ตราสารหนี้ พันธบัตร' },
+    IEF: { parenTh: '(พันธบัตรสหรัฐฯ 7-10 ปี)', cat: 'bond', catLabel: 'ตราสารหนี้', catClass: 'cat-bond', icon: 'bond', roleEn: '7-10Y US Treasury Benchmark', keywords: 'bond treasury intermediate พันธบัตร ตราสารหนี้ ระยะกลาง' },
+    SPY: { parenTh: '(หุ้นใหญ่สหรัฐฯ S&P 500)', cat: 'equity', catLabel: 'หุ้น', catClass: 'cat-equity', icon: 'equity', roleEn: 'US Core Large-Cap S&P 500', keywords: 'equity stock sp500 us หุ้น หุ้นสหรัฐ เอสแอนด์พี' },
+    EFA: { parenTh: '(หุ้นพัฒนาแล้วนอกสหรัฐฯ)', cat: 'equity', catLabel: 'หุ้น', catClass: 'cat-equity', icon: 'equity', roleEn: 'Developed Markets Ex-US', keywords: 'equity developed europe japan หุ้น ต่างประเทศ ยุโรป ญี่ปุ่น' },
+    FXY: { parenTh: '(เงินเยนญี่ปุ่น · JPY)', cat: 'currency', catLabel: 'ค่าเงิน', catClass: 'cat-currency', icon: 'fx', roleEn: 'Japanese Yen Trust', keywords: 'yen jpy fx เงินเยน ญี่ปุ่น ค่าเงิน' },
+    HYG: { parenTh: '(หุ้นกู้เอกชน High Yield)', cat: 'bond', catLabel: 'ตราสารหนี้', catClass: 'cat-bond', icon: 'bond', roleEn: 'High Yield Corporate Credit', keywords: 'credit high yield junk bond หุ้นกู้ ตราสารหนี้ เอกชน' },
+    QQQ: { parenTh: '(หุ้นเทคฯ สหรัฐฯ Nasdaq 100)', cat: 'equity', catLabel: 'หุ้น', catClass: 'cat-equity', icon: 'equity', roleEn: 'US Tech Growth Leaders', keywords: 'tech nasdaq growth equity หุ้น หุ้นเทค แนสแด็ก สหรัฐ' },
+    EEM: { parenTh: '(หุ้นตลาดเกิดใหม่ · EM)', cat: 'equity', catLabel: 'หุ้น', catClass: 'cat-equity', icon: 'equity', roleEn: 'Emerging Markets Equities', keywords: 'emerging market asia china หุ้น ตลาดเกิดใหม่ เอเชีย จีน' },
+    GLD: { parenTh: '(ทองคำแท่ง · Gold)', cat: 'real', catLabel: 'ทองคำ', catClass: 'cat-real', icon: 'gold', roleEn: 'Gold Physical Trust', keywords: 'gold haven metal ทอง ทองคำ หลบภัย' }
+  };
+
+  const tableState = {
+    cat: 'all',
+    verdict: 'all',
+    query: '',
+    sortKey: 'score',
+    sortDir: 'desc'
+  };
+
+  function fmtPct(v, showPlus) {
+    const num = Number(v);
+    const sign = showPlus && num > 0 ? '+' : '';
+    return `${sign}${num.toFixed(2)}%`;
+  }
+
+  function pctClass(v) {
+    if (v > 0) return 'pos';
+    if (v < 0) return 'neg';
+    return '';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMasterFlowTable() {
+    const tbody = document.getElementById('masterFlowBody');
+    const countEl = document.getElementById('masterFlowCount');
+    if (!tbody) return;
+
+    const rankedIds = nodes
+      .slice()
+      .sort((a, b) => (b.score - a.score) || a.id.localeCompare(b.id))
+      .map(n => n.id);
+
+    const rows = nodes.map(n => {
+      const meta = ASSET_META[n.id] || {
+        parenTh: '',
+        cat: 'equity',
+        catLabel: 'ETF',
+        catClass: 'cat-equity',
+        icon: 'equity',
+        roleEn: n.role,
+        keywords: ''
+      };
+      const rank = rankedIds.indexOf(n.id) + 1;
+      const spread = n.score - liveBilScore;
+      let verdictGroup = 'lose';
+      let verdictText = '[LOSING TO CASH]';
+      let verdictClass = 'tag-lose';
+      let verdictSort = spread;
+
+      if (n.id === 'BIL') {
+        verdictGroup = 'hurdle';
+        verdictText = '[BENCHMARK HURDLE]';
+        verdictClass = 'tag-cash';
+        verdictSort = 0;
+      } else if (n.score > liveBilScore) {
+        verdictGroup = 'beat';
+        verdictText = `[BEAT CASH +${spread.toFixed(1)}pp]`;
+        verdictClass = 'tag-beat';
+      } else if (n.id === 'QQQ') {
+        verdictText = '[SCORE < CASH · CUT EXPOSURE]';
+      } else if (n.id === 'HYG') {
+        verdictText = '[CREDIT STRAIN]';
+      } else if (n.id === 'IEF' || n.id === 'TLT') {
+        verdictText = '[DURATION DRAIN]';
+      } else if (n.id === 'EEM') {
+        verdictText = '[EM CAPITAL DRAIN]';
+      } else if (n.id === 'GLD') {
+        verdictText = '[GOLD HEAVY RETREAT]';
+      }
+
+      return {
+        rank,
+        id: n.id,
+        parenTh: meta.parenTh,
+        cat: meta.cat,
+        catLabel: meta.catLabel,
+        catClass: meta.catClass,
+        icon: meta.icon,
+        role: meta.roleEn,
+        price: n.price,
+        r20: n.r20,
+        r60: n.r60,
+        r120: typeof n.r120 === 'number' ? n.r120 : 0,
+        r252: n.r252,
+        score: n.score,
+        vol: n.vol,
+        high40: n.high40,
+        sma200: n.sma200,
+        verdictGroup,
+        verdictText,
+        verdictClass,
+        verdictSort,
+        searchBlob: `${n.id} ${meta.parenTh} ${meta.catLabel} ${meta.roleEn} ${n.name} ${meta.keywords} ${verdictText}`.toLowerCase()
+      };
+    });
+
+    const q = tableState.query.trim().toLowerCase();
+    const filtered = rows.filter(r => {
+      if (tableState.cat !== 'all' && r.cat !== tableState.cat) return false;
+      if (tableState.verdict === 'beat' && r.verdictGroup !== 'beat') return false;
+      if (tableState.verdict === 'lose' && r.verdictGroup !== 'lose') return false;
+      if (q && !r.searchBlob.includes(q)) return false;
+      return true;
+    });
+
+    const dirMult = tableState.sortDir === 'asc' ? 1 : -1;
+    const stringKeys = new Set(['id', 'role']);
+    filtered.sort((a, b) => {
+      const k = tableState.sortKey;
+      if (stringKeys.has(k)) {
+        return a[k].localeCompare(b[k]) * dirMult || (a.rank - b.rank);
+      }
+      const diff = (a[k] - b[k]) * dirMult;
+      return diff !== 0 ? diff : a.id.localeCompare(b.id);
+    });
+
+    document.querySelectorAll('#masterFlowTable th.sortable').forEach(th => {
+      const key = th.getAttribute('data-sort-key');
+      const ind = th.querySelector('.sort-ind');
+      if (key === tableState.sortKey) {
+        th.classList.add('sort-active');
+        th.setAttribute('aria-sort', tableState.sortDir === 'asc' ? 'ascending' : 'descending');
+        if (ind) ind.textContent = tableState.sortDir === 'asc' ? '▲' : '▼';
+      } else {
+        th.classList.remove('sort-active');
+        th.setAttribute('aria-sort', 'none');
+        if (ind) ind.textContent = '⇅';
+      }
+    });
+
+    if (countEl) {
+      countEl.textContent = `แสดง ${filtered.length} / ${rows.length} สินทรัพย์`;
+    }
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr class="flow-empty-row"><td colspan="13">ไม่พบสินทรัพย์ที่ตรงกับตัวกรองหรือคำค้นหา</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(r => {
+      let rowStyle = '';
+      if (r.id === 'BIL') {
+        rowStyle = ' style="background:rgba(6,182,212,0.06); border-left:3px solid var(--cyan-400);"';
+      } else if (r.id === 'QQQ' && r.score <= liveBilScore) {
+        rowStyle = ' style="background:rgba(244,63,94,0.05); border-left:3px solid var(--rose-400);"';
+      }
+
+      const rankColor = r.id === 'BIL'
+        ? 'color:var(--cyan-400);'
+        : (r.rank === 1 && r.score > liveBilScore ? 'color:var(--teal-bright);' : (r.rank === 2 && r.score > liveBilScore ? 'color:var(--cyan-400);' : ''));
+      const rankLabel = r.id === 'BIL' ? '&bull;' : String(r.rank);
+
+      const iconColor = r.cat === 'equity'
+        ? 'var(--purple-bright)'
+        : (r.cat === 'bond' ? 'var(--amber-bright)' : (r.cat === 'real' ? 'var(--teal-bright)' : 'var(--blue-bright)'));
+
+      const tickerColor = r.id === 'BIL'
+        ? 'color:var(--cyan-400);'
+        : (r.verdictGroup === 'beat' && r.rank === 1 ? 'color:var(--teal-bright);' : (r.verdictGroup === 'beat' && r.rank === 2 ? 'color:var(--cyan-400);' : (r.score <= liveBilScore && (r.id === 'QQQ' || r.id === 'EEM' || r.id === 'GLD') ? 'color:var(--red-bright);' : 'color:var(--text-primary);')));
+
+      const scoreColor = r.id === 'BIL'
+        ? 'color:var(--cyan-400); font-weight:900;'
+        : (r.score > liveBilScore ? 'color:var(--teal-bright); font-weight:900;' : 'color:var(--red-bright); font-weight:850;');
+
+      const smaExtra = (r.id === 'QQQ' && r.sma200 > 0 && r.score <= liveBilScore) ? ' (Lag)' : '';
+      const smaClass = (r.id === 'QQQ' && r.sma200 > 0 && r.score <= liveBilScore) ? '' : pctClass(r.sma200);
+      const smaStyle = (r.id === 'QQQ' && r.sma200 > 0 && r.score <= liveBilScore) ? 'color:var(--amber-bright);' : '';
+
+      const volStyle = r.vol >= 20 ? 'color:var(--red-bright); font-weight:850;' : '';
+      const highStyle = r.high40 <= -8 ? 'color:var(--red-bright); font-weight:850;' : '';
+
+      return `<tr${rowStyle}>
+        <td style="font-weight:850; ${rankColor}">${rankLabel}</td>
+        <td><span class="ticker-cell"><span class="asset-cat-icon" style="color:${iconColor};">${CATEGORY_SVGS[r.icon] || ''}</span><span class="ticker-code" style="${tickerColor}">${escapeHtml(r.id)}</span><span class="ticker-paren">${escapeHtml(r.parenTh)}</span></span></td>
+        <td><span class="cat-chip ${r.catClass}">${escapeHtml(r.catLabel)}</span>${escapeHtml(r.role)}</td>
+        <td style="font-family:var(--font-mono);">$${r.price.toFixed(2)}</td>
+        <td class="${pctClass(r.r20)}" style="text-align:right;">${fmtPct(r.r20, true)}</td>
+        <td class="${pctClass(r.r60)}" style="text-align:right; font-weight:${Math.abs(r.r60) >= 2.5 ? '850' : '400'};">${fmtPct(r.r60, true)}</td>
+        <td class="${pctClass(r.r120)}" style="text-align:right;">${fmtPct(r.r120, true)}</td>
+        <td class="${pctClass(r.r252)}" style="text-align:right;">${fmtPct(r.r252, true)}</td>
+        <td style="text-align:center; font-family:var(--font-mono); ${scoreColor}">${r.score.toFixed(2)}</td>
+        <td style="text-align:right; ${volStyle}">${r.vol.toFixed(2)}%</td>
+        <td style="text-align:right; ${highStyle}">${r.high40.toFixed(2)}%</td>
+        <td class="${smaClass}" style="text-align:right; ${smaStyle}">${fmtPct(r.sma200, true)}${smaExtra}</td>
+        <td style="text-align:center;"><span class="tag-badge ${r.verdictClass}">${escapeHtml(r.verdictText)}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function bindMasterFlowControls() {
+    document.querySelectorAll('[data-cat-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tableState.cat = btn.getAttribute('data-cat-filter') || 'all';
+        document.querySelectorAll('[data-cat-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMasterFlowTable();
+      });
+    });
+
+    document.querySelectorAll('[data-verdict-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tableState.verdict = btn.getAttribute('data-verdict-filter') || 'all';
+        document.querySelectorAll('[data-verdict-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMasterFlowTable();
+      });
+    });
+
+    const searchInput = document.getElementById('masterFlowSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        tableState.query = searchInput.value;
+        renderMasterFlowTable();
+      });
+    }
+
+    const resetBtn = document.getElementById('masterFlowReset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        tableState.cat = 'all';
+        tableState.verdict = 'all';
+        tableState.query = '';
+        tableState.sortKey = 'score';
+        tableState.sortDir = 'desc';
+        document.querySelectorAll('[data-cat-filter]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-cat-filter') === 'all');
+        });
+        document.querySelectorAll('[data-verdict-filter]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-verdict-filter') === 'all');
+        });
+        if (searchInput) searchInput.value = '';
+        renderMasterFlowTable();
+      });
+    }
+
+    document.querySelectorAll('#masterFlowTable th.sortable').forEach(th => {
+      const toggleSort = () => {
+        const key = th.getAttribute('data-sort-key');
+        if (!key) return;
+        if (tableState.sortKey === key) {
+          tableState.sortDir = tableState.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          tableState.sortKey = key;
+          tableState.sortDir = (key === 'rank' || key === 'id' || key === 'role') ? 'asc' : 'desc';
+        }
+        renderMasterFlowTable();
+      };
+      th.addEventListener('click', toggleSort);
+      th.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleSort();
+        }
+      });
+    });
+  }
+
+  bindMasterFlowControls();
+  renderMasterFlowTable();
 
   // Streams of Capital Migration (Directed Flows)
   const streams = [
@@ -1211,12 +1376,17 @@ table.flow-table tr:hover { background: var(--bg-hover); }
       const badge = document.querySelector('.badge-live');
       if (badge) badge.innerHTML = `<i class="dot-pulse"></i> LIVE SYNCED · DATA AS-OF ${data.as_of_date}`;
 
+      if (typeof data.cash_hurdle_bil_score === 'number') {
+        liveBilScore = data.cash_hurdle_bil_score;
+      }
+
       nodes.forEach(node => {
         const m = data.full_metrics[node.id];
         if (m) {
           node.price = m.Price;
           node.r20 = m.Ret20d;
           node.r60 = m.Ret60d;
+          node.r120 = m.Ret120d;
           node.r252 = m.Ret252d;
           node.score = m.Score;
           node.vol = m.Vol20d;
@@ -1225,13 +1395,15 @@ table.flow-table tr:hover { background: var(--bg-hover); }
 
           if (node.id === 'BIL') {
             node.status = 'cash';
-          } else if (node.score > data.cash_hurdle_bil_score) {
+          } else if (node.score > liveBilScore) {
             node.status = 'inflow';
           } else {
             node.status = 'outflow';
           }
         }
       });
+
+      renderMasterFlowTable();
     })
     .catch(err => {
       console.log('Static baseline active (CORS or local view)');
